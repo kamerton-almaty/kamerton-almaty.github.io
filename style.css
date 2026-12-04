@@ -1,0 +1,59 @@
+/* VOICE: деловой, инженерный. IDEA: щит автоматики — шина с маркированными линиями.
+PICTURE: схема щита с пятью линиями систем. COLOUR: графит + сигнальный бирюзовый + янтарь индикатора.
+TYPE: Manrope. LAYOUT: шапка-щит, сетка систем, этапы, вопросы, контакты. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#0f1519);--card:light-dark(#fff,#172027);--ink:light-dark(#141b20,#e7edf0);--muted:light-dark(#55626b,#9aa8b1);--line:light-dark(#dde3e6,#26323a);--dark:#12191e;--acc:#0e9fae;--acc2:#0b7f8b;--led:#f2b233}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.6 Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--dark) 94%,transparent);backdrop-filter:blur(6px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.5px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
+.nav ul{display:flex;gap:22px;list-style:none}.nav ul a{text-decoration:none;color:#aeb9c0;font-size:15px}.nav ul a:hover{color:#fff}
+.phone{font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:860px){.nav ul{display:none}}
+.hero{background:var(--dark);color:#fff;padding:clamp(40px,6vw,80px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.crumbs{font-size:14px;color:#8fa0aa;margin-bottom:14px}.crumbs a{color:var(--acc);text-decoration:none}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin-bottom:18px;text-wrap:balance}
+.hero p{font-size:18px;color:#c3ccd2;max-width:600px;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-main{background:var(--acc);color:#fff}.btn-main:hover{background:var(--acc2)}
+.btn-ghost{border:1.5px solid #3c4a53;color:#fff}.btn-ghost:hover{border-color:#fff}
+.panel{background:#1a242b;border:1px solid #2c3a43;border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.panel svg{width:100%;height:auto;display:block}
+section{padding:clamp(48px,6vw,84px) 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin-bottom:12px;text-wrap:balance}
+.lead{color:var(--muted);max-width:680px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;display:block;border-top:4px solid var(--c,var(--acc))}
+a.card:hover{border-color:var(--c,var(--acc))}
+.card h3{font-size:19px;margin-bottom:8px}.card p{color:var(--muted);font-size:15.5px}
+.card .more{display:inline-block;margin-top:12px;color:var(--acc);font-weight:700;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px;counter-reset:s}
+.step{border-left:3px solid var(--acc);padding:4px 0 4px 16px}
+.step h3{font-size:18px;margin-bottom:4px}.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--acc)}
+.step p{color:var(--muted);font-size:15.5px}
+.dark{background:var(--dark);color:#fff}.dark .lead{color:#9fb0ba}
+.dark .card{background:#1a242b;border-color:#2c3a43}.dark .card p{color:#b8c3ca}
+.article{max-width:800px}.article h2{margin-top:40px}.article h2:first-child{margin-top:0}
+.article p{margin-bottom:14px}.article ul{margin:0 0 16px 22px}.article li{margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;min-height:28px}
+summary::after{content:"+";float:right;color:var(--acc);font-size:22px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px}
+.box dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px}.box dt{color:var(--muted);font-size:15px}.box dd{font-weight:600;overflow-wrap:anywhere}
+.other{display:flex;flex-wrap:wrap;gap:10px}.other a{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:10px 16px;text-decoration:none;font-size:15px}.other a:hover{border-color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px}footer nav a{text-decoration:none}
+.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:40px;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:15px;z-index:20}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.blink{animation:b 2.4s infinite}@keyframes b{50%{opacity:.35}}
